@@ -1,12 +1,16 @@
 .page {
   width: min(calc(100% - var(--space-6)), var(--layout-reading-max));
   margin-inline: auto;
-  padding: var(--space-6) 0;
+  padding: var(--space-8) 0;
 }
 
 .page > a {
   display: inline-block;
   margin-bottom: var(--space-6);
+  color: var(--color-action);
+  font-weight: var(--font-weight-strong);
+  text-decoration-thickness: var(--border-width-default);
+  text-underline-offset: var(--space-1);
 }
 
 .page article,
@@ -20,6 +24,8 @@
 
 .page h1 {
   margin: var(--space-2) 0;
+  font-family: var(--font-family-heading);
+  font-weight: var(--font-weight-display);
   line-height: var(--line-height-heading);
 }
 
@@ -34,4 +40,34 @@
 
 .comments h2 {
   margin-bottom: var(--space-2);
+  font-family: var(--font-family-heading);
+}
+
+.commentList {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding-inline-start: var(--space-5);
+}
+
+.commentList article {
+  padding: var(--space-3);
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  box-shadow: none;
+}
+
+.commentList article p {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 36rem) {
+  .page {
+    padding: var(--space-6) 0;
+  }
+
+  .page article,
+  .comments {
+    padding: var(--space-4);
+  }
 }

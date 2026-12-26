@@ -1,0 +1,112 @@
+.header {
+  width: min(calc(100% - var(--space-6)), var(--layout-content-max));
+  min-height: var(--size-navigation-height);
+  margin-inline: auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-4);
+  border-bottom: var(--border-width-strong) solid var(--color-brand-blue);
+}
+
+.header nav {
+  margin-left: auto;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.links a,
+.links button {
+  min-height: var(--size-navigation-control);
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.links a {
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-surface);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-strong);
+}
+
+.links a:hover {
+  color: var(--color-brand-blue);
+  background: var(--color-brand-hover);
+}
+
+.links button {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-default) solid var(--color-border-strong);
+  border-radius: var(--radius-surface);
+  color: var(--color-text);
+  background: var(--color-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+.links a:focus-visible,
+.links button:focus-visible {
+  outline: var(--focus-ring-width) solid currentColor;
+  outline-offset: var(--focus-ring-offset);
+}
+
+.brand {
+  color: var(--color-brand-blue);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-strong);
+  text-decoration: none;
+}
+
+.logo {
+  width: var(--size-brand-logo);
+  height: auto;
+}
+
+.personName {
+  font-weight: var(--font-weight-strong);
+}
+
+@media (max-width: 46rem) {
+  .header {
+    min-height: auto;
+    padding: var(--space-3) 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .header nav {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .links li,
+  .links a {
+    width: 100%;
+  }
+
+  .links a {
+    justify-content: center;
+  }
+
+  .brand {
+    order: -1;
+    margin-left: var(--space-4);
+    justify-content: flex-start;
+  }
+}
