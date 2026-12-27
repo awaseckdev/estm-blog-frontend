@@ -6,6 +6,9 @@
   --color-brand-overlay-left: rgb(24 66 138 / 94%);
   --color-brand-overlay-middle: rgb(24 66 138 / 58%);
   --color-brand-overlay-right: rgb(0 150 64 / 18%);
+  --color-carousel-control: rgb(23 33 38 / 45%);
+  --color-carousel-indicator: rgb(255 255 255 / 55%);
+  --color-carousel-control-border: rgb(255 255 255 / 65%);
   --color-brand-hover: rgb(24 66 138 / 8%);
   --image-estm-hero: url("/estm/campus-2.png");
   --color-canvas: #f7faf8;
@@ -42,6 +45,7 @@
   --line-height-body: 1.6;
   --line-height-display: 1.05;
   --line-height-heading: 1.15;
+  --line-height-tight: 1;
   --letter-spacing-wide: 0.04em;
   --letter-spacing-display: -0.025em;
 
@@ -69,6 +73,7 @@
   --motion-fast: 120ms;
   --motion-reduced: 0.01ms;
   --motion-ease-standard: ease;
+  --motion-carousel: 700ms;
 
   /* Contraintes partagées */
   --size-category-dot: 0.75rem;
@@ -83,6 +88,11 @@
   --size-control: 2.75rem;
   --size-comment-input: 8rem;
   --size-navigation-control: 1.5rem;
+  --size-carousel-control: 2.25rem;
+  --size-carousel-indicator: 0.625rem;
+  --font-size-carousel-control: 1.5rem;
+  --z-index-carousel: 1;
+  --z-index-header-copy: 2;
   --layout-content-max: 68rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;

@@ -1,0 +1,52 @@
+.carousel {
+  position: absolute;
+  z-index: var(--z-index-carousel);
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--motion-carousel) var(--motion-ease-standard);
+}
+
+.slide img {
+  object-fit: cover;
+  object-position: center 38%;
+}
+
+.slide.active {
+  opacity: 1;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--color-brand-overlay-left) 0%, var(--color-brand-overlay-middle) 58%, var(--color-brand-overlay-right));
+  pointer-events: none;
+}
+
+.pause {
+  position: absolute;
+  z-index: var(--z-index-header-copy);
+  right: var(--space-4);
+  bottom: var(--space-4);
+  width: var(--size-carousel-control);
+  height: var(--size-carousel-control);
+  border: var(--border-width-default) solid var(--color-carousel-control-border);
+  border-radius: var(--radius-round);
+  background: var(--color-carousel-control);
+  color: var(--color-brand-white);
+  font-size: var(--font-size-carousel-control);
+  line-height: var(--line-height-tight);
+  cursor: pointer;
+}
+
+.pause:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
