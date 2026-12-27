@@ -12,17 +12,9 @@ export function BlogIndexTemplate({ categories, topics }: BlogIndexTemplateProps
   return (
     <div className={styles.page}>
       <header className={styles.header}>
-        <div className={styles.slides} aria-hidden="true">
-          <span className={styles.slide} />
-          <span className={styles.slide} />
-          <span className={styles.slide} />
-          <span className={styles.slide} />
-        </div>
-        <div className={styles.copy}>
-          <p className={styles.school}>École supérieure de technologie et de management</p>
-          <h1>Blog officiel de l’ESTM</h1>
-          <p>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>
-        </div>
+        <p className={styles.school}>École supérieure de technologie et de management</p>
+        <h1>Blog officiel de l’ESTM</h1>
+        <p>Retrouvez les actualités du campus, les projets et les discussions de la communauté ESTM.</p>
       </header>
       <main className={styles.main}>
         <CategoryNavigation categories={categories} />
