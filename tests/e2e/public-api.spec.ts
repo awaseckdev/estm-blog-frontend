@@ -49,6 +49,10 @@ test("une ouverture directe retrouve le sujet et sa discussion", async ({ page }
     await expect(page.getByRole("heading", { level: 2, name: "Commentaires" })).toBeVisible();
     await expect(page.getByText("Merci pour ces repères.")).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    await page.reload();
+    await expect(page.getByRole("heading", { level: 1, name: "Accessibilité React" })).toBeVisible();
+    await expect(page.getByText("Merci pour ces repères.")).toBeVisible();
   }
 });
 
