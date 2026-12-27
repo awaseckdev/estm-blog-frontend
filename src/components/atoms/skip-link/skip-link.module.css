@@ -1,0 +1,14 @@
+.link {
+  position: absolute;
+  left: var(--space-3);
+  top: var(--skip-link-hidden-offset);
+  z-index: var(--layer-skip-link);
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width-strong) solid var(--color-text);
+  background: var(--color-surface);
+  transition: top var(--motion-fast) var(--motion-ease-standard);
+}
+
+.link:focus {
+  top: var(--space-3);
+}

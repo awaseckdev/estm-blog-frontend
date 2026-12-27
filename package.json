@@ -12,7 +12,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:e2e:auth": "playwright test --config=playwright.auth.config.ts",
+    "test:e2e:public-api": "playwright test --config=playwright.public-api.config.ts"
   },
   "dependencies": {
     "next": "16.5.1",

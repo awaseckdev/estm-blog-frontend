@@ -11,6 +11,16 @@ Pour une décision visuelle, partir du contenu réel, de sa densité, du média 
 acceptable. Un humain choisit et consigne l’option retenue. Aucun agent ne doit appliquer
 automatiquement un style, ni considérer ce document comme une direction artistique imposée.
 
+## Décision retenue pour le blog ESTM
+
+- Direction choisie : **Éditorial**.
+- Application : typographie sérif pour les titres, corps lisible sans empattement, composition
+  structurée et accent rouge réservé aux repères éditoriaux.
+- Les couleurs des catégories restent des données métier et ne doivent pas être remplacées par
+  la palette éditoriale.
+- Cette décision peut être revue, mais elle doit rester consignée avant toute nouvelle évolution
+  graphique automatique.
+
 ## Les vingt options observées
 
 | Style | Signes visibles dans l’exemple | Contenu et densité compatibles | Média dominant à prévoir | Risque à éprouver |

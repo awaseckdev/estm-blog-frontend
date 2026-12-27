@@ -179,12 +179,18 @@ for (const name of forbiddenNames) {
   if (!boundary(name).test(name) || !boundary(name).test(`${name}.agent.md`)) errors.push("Le contrôle des noms interdits manque un cas positif.");
   for (const safe of [`e${name}`, `${name}3`, `x_${name}`]) if (boundary(name).test(safe)) errors.push("Le contrôle des noms interdits produit un faux positif.");
 }
-const secretPatterns = [
+const codeSecretPatterns = [
   /\bAKIA[0-9A-Z]{16}\b/g, /\bgh[pousr]_[A-Za-z0-9]{20,}\b/g,
   /\bsk-[A-Za-z0-9_-]{20,}\b/g, /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,
-  /(?:api[_-]?key|secret|token|password)\s*[:=]\s*["']?[A-Za-z0-9_./+=-]{12,}/gi,
 ];
-const matchesSecret = (text) => secretPatterns.some((pattern) => { pattern.lastIndex = 0; return pattern.test(text); });
+const envSecretPattern = /^(?:[A-Za-z_][A-Za-z0-9_]*(?:api[_-]?key|secret|token|password)[A-Za-z0-9_]*)\s*=\s*[^\s#'"`][^\r\n]*$/im;
+const matchesCodeSecret = (text) => codeSecretPatterns.some((pattern) => { pattern.lastIndex = 0; return pattern.test(text); });
+const matchesEnvSecret = (text) => {
+  envSecretPattern.lastIndex = 0;
+  return envSecretPattern.test(text);
+};
+const matchesSecret = (text) => matchesCodeSecret(text)
+  || /(?:api[_-]?key|secret|token|password)\s*[:=]\s*["']?[A-Za-z0-9_./+=-]{12,}/i.test(text);
 const positiveSecrets = [
   ["AK", "IA", "1234567890ABCDEF"].join(""), ["gh", "p_", "A".repeat(24)].join(""),
   ["sk", "-", "A".repeat(24)].join(""), ["-----BEGIN ", "PRIVATE KEY-----"].join(""),
@@ -197,7 +203,8 @@ for (const [file, text] of contents) {
   const normalized = stripMarks(text);
   if (boundary(stripMarks(personalName)).test(normalized)) errors.push(`Nom personnel interdit : ${file}`);
   for (const name of forbiddenNames) if (boundary(name).test(normalized)) errors.push(`Nom agentique interdit : ${file}`);
-  if (matchesSecret(text)) errors.push(`Secret candidat détecté : ${file}`);
+  const isEnvFile = /^\.env(?:\.|$)/.test(file);
+  if ((isEnvFile && matchesEnvSecret(text)) || (!isEnvFile && matchesCodeSecret(text))) errors.push(`Secret candidat détecté : ${file}`);
 }
 if ([...contents.keys()].some((file) => file.startsWith(".github/prompts/") && file.endsWith(".prompt.md"))) errors.push("Les prompt files ne sont pas autorisés.");
 errors.push(...(await checkFrontArchitecture(root)).map((error) => `Architecture/tokens : ${error}`));

@@ -1,0 +1,34 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.form input,
+.form select,
+.form textarea {
+  width: 100%;
+  padding: var(--space-3);
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+.form textarea {
+  min-height: var(--size-comment-input);
+  resize: vertical;
+}
+
+.form label {
+  font-weight: var(--font-weight-strong);
+}
+
+.form button {
+  justify-self: start;
+  min-height: var(--size-control);
+  padding-inline: var(--space-4);
+}
+
+.error {
+  color: var(--color-error);
+}

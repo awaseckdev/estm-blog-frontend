@@ -9,6 +9,14 @@
   justify-content: space-between;
   gap: var(--space-4);
   margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-width-default) solid var(--color-border);
+}
+
+.headingRow h1,
+.headingRow h2 {
+  font-family: var(--font-family-heading);
+  font-size: var(--font-size-display);
 }
 
 .headingRow p {
@@ -18,7 +26,12 @@
 
 .list {
   display: grid;
+  grid-template-columns: repeat(2, minmax(var(--size-card-min), 1fr));
   gap: var(--space-4);
+}
+
+.list article:first-child {
+  grid-column: 1 / -1;
 }
 
 .empty {
@@ -27,6 +40,10 @@
 }
 
 @media (max-width: 36rem) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+
   .headingRow {
     align-items: flex-start;
     flex-direction: column;

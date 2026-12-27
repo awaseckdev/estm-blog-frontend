@@ -19,7 +19,7 @@ export type Topic = {
   author: PublicUser;
   category: Category;
   publishedAt: string;
-  commentCount: number;
+  commentCount?: number;
 };
 
 export type Comment = {
@@ -44,3 +44,18 @@ export const MEDIA_CONSTRAINTS = {
   imageOutputFormat: "image/webp",
   videoOutputFormat: "video/webm",
 } as const;
+
+export type MediaPolicy = {
+  status: string;
+  imageInputFormats: string[];
+  imageOutputFormat: string;
+  imageMaxBytes: number;
+  imageMaxPixels: number;
+  videoInputFormats: string[];
+  videoOutputFormat: string;
+  videoSourceMaxSeconds: number;
+  videoFinalClipSeconds: number;
+  videoMaxBytes: number;
+  processingStates: string[];
+  documentedErrors: number[];
+};

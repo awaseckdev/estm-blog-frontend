@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
     "target": "ES2017",
-    "lib": ["dom", "dom.iterable", "esnext"],
+    "lib": [
+      "dom",
+      "dom.iterable",
+      "esnext"
+    ],
     "allowJs": true,
     "skipLibCheck": true,
     "strict": true,
@@ -19,7 +23,9 @@
       }
     ],
     "paths": {
-      "@/*": ["./src/*"]
+      "@/*": [
+        "./src/*"
+      ]
     }
   },
   "include": [
@@ -28,7 +34,17 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
-    "**/*.mts"
+    "**/*.mts",
+    "test-results/public-api-next-cache/types/**/*.ts",
+    "test-results/public-api-next-cache/dev/types/**/*.ts",
+    "test-results/local-e2e-next-cache/types/**/*.ts",
+    "test-results/local-e2e-next-cache/dev/types/**/*.ts",
+    "test-results/auth-next-cache/types/**/*.ts",
+    "test-results/auth-next-cache/dev/types/**/*.ts",
+    "test-results/signup-manual-next-cache/types/**/*.ts",
+    "test-results/signup-manual-next-cache/dev/types/**/*.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": [
+    "node_modules"
+  ]
 }

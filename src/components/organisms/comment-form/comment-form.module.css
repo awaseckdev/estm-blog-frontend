@@ -1,0 +1,32 @@
+.form {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: var(--border-width-default) solid var(--color-border);
+}
+
+.form label {
+  font-weight: var(--font-weight-strong);
+}
+
+.form textarea {
+  width: 100%;
+  min-height: var(--size-comment-input);
+  padding: var(--space-3);
+  resize: vertical;
+  border: var(--border-width-default) solid var(--color-border);
+  border-radius: var(--radius-surface);
+  color: var(--color-text);
+  background: var(--color-background);
+}
+
+.form button {
+  justify-self: start;
+  min-height: var(--size-control);
+  padding-inline: var(--space-4);
+}
+
+.error {
+  color: var(--color-error);
+}

@@ -5,6 +5,16 @@ import { MEDIA_CONSTRAINTS } from "@/domain/blog";
 describe("contrat de demonstration", () => {
   it("expose les huit categories fixes avec des slugs et couleurs uniques", () => {
     expect(categories).toHaveLength(8);
+    expect(categories.map((category) => category.name)).toEqual([
+      "Actualités ESTM",
+      "Vie étudiante",
+      "Technologie",
+      "Management & entrepreneuriat",
+      "Projets étudiants",
+      "Carrières & stages",
+      "Événements",
+      "Ressources & conseils",
+    ]);
     expect(new Set(categories.map((category) => category.slug)).size).toBe(8);
     expect(new Set(categories.map((category) => category.color)).size).toBe(8);
   });
@@ -13,6 +23,7 @@ describe("contrat de demonstration", () => {
     expect(demoAuthor.displayName).toBe("Arona");
     expect(demoTopics).toHaveLength(4);
     expect(demoTopics.every((topic) => topic.author.id === demoAuthor.id)).toBe(true);
+    expect(Object.keys(demoAuthor).sort()).toEqual(["displayName", "id"]);
   });
 
   it("distingue la source video de l'extrait publie", () => {

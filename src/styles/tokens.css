@@ -1,24 +1,49 @@
 :root {
   /* Couleurs sémantiques neutres. Les couleurs de catégories restent des données métier. */
-  --color-canvas: #f7f7f5;
-  --color-surface: #ffffff;
-  --color-text: #191919;
-  --color-text-muted: #5c5c5c;
-  --color-border: #d9d9d4;
-  --color-border-strong: #9b9b95;
+  --color-brand-blue: #18428a;
+  --color-brand-green: #009640;
+  --color-brand-white: #ffffff;
+  --color-brand-overlay-left: rgb(24 66 138 / 94%);
+  --color-brand-overlay-middle: rgb(24 66 138 / 58%);
+  --color-brand-overlay-right: rgb(0 150 64 / 18%);
+  --color-brand-hover: rgb(24 66 138 / 8%);
+  --image-estm-hero: url("/estm/campus-2.png");
+  --color-canvas: #f7faf8;
+  --color-surface: var(--color-brand-white);
+  --color-text: #172126;
+  --color-text-muted: #59655f;
+  --color-border: #dce3de;
+  --color-border-strong: #adb9b1;
+  --color-action: var(--color-brand-green);
+  --color-action-text: var(--color-brand-white);
+  --color-on-brand-muted: rgb(255 255 255 / 76%);
+  --color-on-brand-copy: rgb(255 255 255 / 88%);
+  --color-on-brand-outline: rgb(255 255 255 / 22%);
+  --color-canvas-accent: rgb(0 150 64 / 8%);
+  --color-category-divider: rgb(220 227 222 / 72%);
+  --color-error: #7a271a;
+  --color-error-surface: #fff2f0;
+  --color-error-border: #b42318;
+  --color-focus: var(--color-brand-blue);
+  --color-editorial-accent: #b42318;
 
   /* Typographie */
   --font-family-body: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-heading: Georgia, "Times New Roman", serif;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
   --font-size-title: 1.125rem;
   --font-size-display: clamp(2rem, 8vw, 3.5rem);
+  --font-size-display-large: clamp(2.75rem, 5vw, 4.75rem);
+  --font-size-card-title: clamp(1.25rem, 2vw, 1.55rem);
   --font-weight-strong: 700;
+  --font-weight-display: 700;
   --line-height-body: 1.6;
   --line-height-display: 1.05;
   --line-height-heading: 1.15;
   --letter-spacing-wide: 0.04em;
+  --letter-spacing-display: -0.025em;
 
   /* Espacements */
   --space-1: 0.25rem;
@@ -34,9 +59,11 @@
   --border-width-strong: 0.125rem;
   --focus-ring-width: 0.1875rem;
   --focus-ring-offset: 0.1875rem;
-  --radius-surface: 0.5rem;
+  --radius-surface: 0.75rem;
   --radius-round: 50%;
-  --shadow-surface: 0 0.125rem 0.5rem rgb(25 25 25 / 8%);
+  --shadow-surface: 0 0.75rem 2.25rem rgb(23 33 38 / 7%);
+  --shadow-card-hover: 0 1rem 2.75rem rgb(23 33 38 / 11%);
+  --shadow-card: 0 0.75rem 2.25rem rgb(23 33 38 / 7%);
 
   /* Mouvement */
   --motion-fast: 120ms;
@@ -45,12 +72,26 @@
 
   /* Contraintes partagées */
   --size-category-dot: 0.75rem;
+  --size-brand-decoration: 16rem;
+  --size-brand-logo: 2.5rem;
+  --size-navigation-height: 4.5rem;
+  --size-hero-height: 28rem;
+  --size-hero-height-mobile: 22rem;
+  --size-card-min: 17.5rem;
+  --size-card-height: 14.5rem;
+  --size-card-accent: 0.1875rem;
+  --size-control: 2.75rem;
+  --size-comment-input: 8rem;
+  --size-navigation-control: 1.5rem;
   --layout-content-max: 68rem;
   --layout-reading-max: 46rem;
   --layout-message-max: 40rem;
   --layout-copy-max: 48rem;
+  --layout-heading-width: 18ch;
   --layout-sidebar-min: 13rem;
   --layout-sidebar-max: 16rem;
   --skip-link-hidden-offset: -5rem;
+  --brand-decoration-right: -7rem;
+  --brand-decoration-bottom: -10rem;
   --layer-skip-link: 10;
 }
